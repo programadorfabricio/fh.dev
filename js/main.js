@@ -97,3 +97,66 @@ window.addEventListener("scroll", () => {
     if (a.getAttribute("href") === "#" + current) a.classList.add("active");
   });
 });
+
+// REVEAL ON SCROLL + CONTADORES (animações leves)
+(function () {
+  var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduzido) return;
+  var alvos = document.querySelectorAll(
+    ".service-card,.benefit-card,.cliente-card,.pricing-card,.testimonial-card,.passo,.plano,.section-title,.section-sub,.cta-banner"
+  );
+  if ("IntersectionObserver" in window && alvos.length) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("fh-in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    alvos.forEach(function (el, i) {
+      el.classList.add("fh-reveal");
+      el.style.transitionDelay = (i % 4) * 60 + "ms";
+      io.observe(el);
+    });
+  }
+  // Contador animado nos números de prova social da home
+  function animarNumeros(el) {
+    if (!el || el.dataset.fhContou) return;
+    el.dataset.fhContou = "1";
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var nos = [];
+    while (walker.nextNode()) nos.push(walker.currentNode);
+    nos.forEach(function (no) {
+      var partes = no.nodeValue.split(/(\d+,\d+|\d+)/);
+      if (partes.length < 2) return;
+      var frag = document.createDocumentFragment();
+      partes.forEach(function (p) {
+        if (/^\d+(,\d+)?$/.test(p)) {
+          var span = document.createElement("span");
+          span.dataset.fhNum = p;
+          span.textContent = p;
+          frag.appendChild(span);
+        } else {
+          frag.appendChild(document.createTextNode(p));
+        }
+      });
+      no.parentNode.replaceChild(frag, no);
+    });
+    el.querySelectorAll("[data-fh-num]").forEach(function (span) {
+      var bruto = span.dataset.fhNum;
+      var decimal = bruto.indexOf(",") > -1;
+      var alvo = parseFloat(bruto.replace(",", "."));
+      var inicio = null, dur = 900;
+      function passo(ts) {
+        if (!inicio) inicio = ts;
+        var t = Math.min((ts - inicio) / dur, 1);
+        var v = alvo * (1 - Math.pow(1 - t, 3));
+        span.textContent = decimal ? v.toFixed(1).replace(".", ",") : String(Math.round(v));
+        if (t < 1) requestAnimationFrame(passo);
+        else span.textContent = bruto;
+      }
+      requestAnimationFrame(passo);
+    });
+  }
+  animarNumeros(document.querySelector(".prova-google"));
+  var provas = document.querySelectorAll(".hero-provas li");
+  if (provas.length > 1) animarNumeros(provas[1]);
+})();
