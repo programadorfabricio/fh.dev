@@ -1219,3 +1219,26 @@ footer p {
   .service-card,.benefit-card,.cliente-card,.pricing-card,.testimonial-card,.passo,.plano,.btn-primary,.btn-ghost,.nav-cta{transition:none}
   .service-card:hover,.benefit-card:hover,.cliente-card:hover,.pricing-card:hover,.testimonial-card:hover,.passo:hover,.plano:hover,.btn-primary:hover,.btn-ghost:hover,.nav-cta:hover{transform:none}
 }
+
+/* ===== Fotos nos cards + animações mais vivas (dez/2026) ===== */
+.benefit-card{overflow:hidden}
+.benefit-card .card-capa{width:calc(100% + 3.2rem);margin:-1.6rem -1.6rem 1.2rem}
+.card-capa{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.service-card:hover .card-capa,.benefit-card:hover .card-capa,.project-card:hover .project-thumb img{transform:scale(1.06)}
+.fh-reveal{transform:translateY(28px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.fh-reveal.fh-in{transform:none}
+.service-card,.benefit-card,.cliente-card,.pricing-card,.testimonial-card,.passo,.plano,.project-card{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease}
+.service-card:hover,.benefit-card:hover,.cliente-card:hover,.pricing-card:hover,.testimonial-card:hover,.passo:hover,.plano:hover,.project-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(76,29,149,.22)}
+.service-icon,.benefit-icon{transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.service-card:hover .service-icon,.benefit-card:hover .benefit-icon{transform:scale(1.12) rotate(-4deg)}
+.service-arrow,.project-link{transition:transform .3s ease,color .3s ease;display:inline-block}
+.service-card:hover .service-arrow{transform:translateX(5px)}
+.btn-primary,.btn-ghost,.nav-cta{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.btn-primary:active,.btn-ghost:active,.nav-cta:active{transform:translateY(0) scale(.98)}
+a{transition:color .25s ease}
+@media (prefers-reduced-motion:reduce){
+  .card-capa,.service-icon,.benefit-icon,.service-arrow,.project-link,a{transition:none}
+  .service-card:hover .card-capa,.benefit-card:hover .card-capa,.project-card:hover .project-thumb img,
+  .service-card:hover .service-icon,.benefit-card:hover .benefit-icon,.service-card:hover .service-arrow{transform:none}
+  .project-card:hover{transform:none}
+}

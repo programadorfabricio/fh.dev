@@ -108,12 +108,12 @@ window.addEventListener("scroll", () => {
   if ("IntersectionObserver" in window && alvos.length) {
     var io = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("fh-in"); io.unobserve(e.target); }
+        if (e.isIntersecting) { e.target.classList.add("fh-in"); io.unobserve(e.target); setTimeout(function(){ e.target.style.transitionDelay = "0ms"; }, 900); }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     alvos.forEach(function (el, i) {
       el.classList.add("fh-reveal");
-      el.style.transitionDelay = (i % 4) * 60 + "ms";
+      el.style.transitionDelay = (i % 6) * 90 + "ms";
       io.observe(el);
     });
   }
