@@ -1205,3 +1205,17 @@ footer p {
     gap: 1.5rem;
   }
 }
+
+/* ===== Animações leves (dez/2026) ===== */
+.fh-reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.fh-reveal.fh-in{opacity:1;transform:none}
+.service-card,.benefit-card,.cliente-card,.pricing-card,.testimonial-card,.passo,.plano{transition:transform .3s ease,box-shadow .3s ease}
+.service-card:hover,.benefit-card:hover,.cliente-card:hover,.pricing-card:hover,.testimonial-card:hover,.passo:hover,.plano:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(76,29,149,.16)}
+.btn-primary,.btn-ghost,.nav-cta{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.btn-primary:hover,.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(109,40,217,.28);filter:brightness(1.06)}
+.btn-ghost:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){
+  .fh-reveal{opacity:1;transform:none;transition:none}
+  .service-card,.benefit-card,.cliente-card,.pricing-card,.testimonial-card,.passo,.plano,.btn-primary,.btn-ghost,.nav-cta{transition:none}
+  .service-card:hover,.benefit-card:hover,.cliente-card:hover,.pricing-card:hover,.testimonial-card:hover,.passo:hover,.plano:hover,.btn-primary:hover,.btn-ghost:hover,.nav-cta:hover{transform:none}
+}
