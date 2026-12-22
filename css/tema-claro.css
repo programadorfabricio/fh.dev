@@ -90,6 +90,11 @@ body.tema-claro {
   .home .hero-inner { align-items: start; min-height: 28.5rem; }
   .home .hero-visual { margin-top: 3.1rem; }
 }
+/* Altura final do hero travada no desktop largo: a faixa de números abaixo
+   não se move quando a fonte do texto troca */
+@media (min-width: 1100px) {
+  .home .hero { height: 42.5rem; }
+}
 .tema-claro .hero-badge {
   background: #fff;
   border-color: var(--border);
