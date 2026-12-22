@@ -52,9 +52,12 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/plus-jakarta-sans-latin-800-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/plus-jakarta-sans-latin-700-normal.woff2">
 
+<!-- Layout crítico do hero inline: a grade já nasce certa no primeiro paint (CLS desktop) -->
+<style>.home .hero{min-height:auto}.home .hero-inner{display:grid;grid-template-columns:1fr 1.05fr;gap:3.5rem;align-items:start;max-width:1180px;margin:0 auto;width:100%}@media(max-width:768px){.home .hero-inner{grid-template-columns:1fr;gap:2.5rem}}</style>
+
 <!-- ✅ FIX 3: CSS próprio carrega normalmente (crítico) -->
 <link rel="stylesheet" href="css/style.css?v=20261217b">
-<link rel="stylesheet" href="/css/tema-claro.css?v=6">
+<link rel="stylesheet" href="/css/tema-claro.css?v=7">
 
 <!-- ✅ FIX 4: JS com defer — não bloqueia mais a renderização -->
 <script src="js/main.js?v=20261217b" defer></script>

@@ -84,6 +84,12 @@ body.tema-claro {
   gap: 3.5rem;
   align-items: center;
 }
+/* CLS desktop: figura ancorada no topo (margem = centralização visual de antes),
+   assim a troca de fonte na coluna de texto não empurra a figura */
+@media (min-width: 769px) {
+  .home .hero-inner { align-items: start; min-height: 28.5rem; }
+  .home .hero-visual { margin-top: 3.1rem; }
+}
 .tema-claro .hero-badge {
   background: #fff;
   border-color: var(--border);
