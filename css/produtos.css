@@ -122,10 +122,10 @@
 .chip.sel { border-color: var(--cor); color: var(--cor); background: var(--cor-fundo); }
 .horarios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
 .horarios span { text-align: center; font-size: 0.78rem; border-radius: 8px; padding: 0.45rem 0; background: var(--bg3); border: 1px solid var(--border); }
-.horarios span.ocupado { color: var(--muted2); text-decoration: line-through; opacity: 0.6; }
+.horarios span.ocupado { color: var(--muted2); text-decoration: line-through; }
 .horarios span.sel { background: var(--cor); color: #0a0a0f; font-weight: 700; border-color: var(--cor); }
 .rotulo { font-size: 0.72rem; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.06em; }
-.estrelas { color: #facc15; letter-spacing: 1px; }
+.estrelas { color: #a16207; letter-spacing: 1px; }
 .pdv { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0.7rem; }
 @media (max-width: 520px) { .pdv { grid-template-columns: minmax(0, 1fr); } }
 .pagamentos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }

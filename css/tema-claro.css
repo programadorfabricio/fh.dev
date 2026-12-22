@@ -378,27 +378,27 @@ body.tema-claro {
    PÁGINAS DE PRODUTO (produtos.css) — cores de destaque mais
    fortes para ler bem no fundo claro
    ========================================================= */
-body.tema-claro.produto { --cor: #059669; }
-body.tema-claro.produto.comanda { --cor: #ea580c; }
-body.tema-claro.produto.barbearia { --cor: #b45309; }
-body.tema-claro.produto.barbearia.n-clinica-de-estetica { --cor: #0d9488; }
-body.tema-claro.produto.barbearia.n-banho-e-tosa { --cor: #0284c7; }
+body.tema-claro.produto { --cor: #047857; }
+body.tema-claro.produto.comanda { --cor: #9a3412; }
+body.tema-claro.produto.barbearia { --cor: #92400e; }
+body.tema-claro.produto.barbearia.n-clinica-de-estetica { --cor: #0f766e; }
+body.tema-claro.produto.barbearia.n-banho-e-tosa { --cor: #0369a1; }
 body.tema-claro.produto.barbearia.n-nail-designer { --cor: #9333ea; }
-body.tema-claro.produto.barbearia.n-salao-de-beleza { --cor: #db2777; }
-body.tema-claro.produto.adega { --cor: #a16207; }
-body.tema-claro.produto.gas { --cor: #0d9488; }
-body.tema-claro.produto.tabacaria { --cor: #c026d3; }
-body.tema-claro.produto.escola { --cor: #4d7c0f; }
-body.tema-claro.produto.escola.n-academia { --cor: #ea580c; }
+body.tema-claro.produto.barbearia.n-salao-de-beleza { --cor: #be185d; }
+body.tema-claro.produto.adega { --cor: #854d0e; }
+body.tema-claro.produto.gas { --cor: #0f766e; }
+body.tema-claro.produto.tabacaria { --cor: #a21caf; }
+body.tema-claro.produto.escola { --cor: #3f6212; }
+body.tema-claro.produto.escola.n-academia { --cor: #9a3412; }
 body.tema-claro.produto.ordem { --cor: #7c3aed; }
 body.tema-claro.produto.moda { --cor: #4f46e5; }
-body.tema-claro.produto.ordem.n-oficina-mecanica { --cor: #b45309; }
-body.tema-claro.produto.ordem.n-oficina-de-moto { --cor: #ea580c; }
-body.tema-claro.produto.ordem.n-assistencia-tecnica { --cor: #16a34a; }
-body.tema-claro.produto.ordem.n-ar-condicionado { --cor: #0284c7; }
-body.tema-claro.produto.ordem.n-lava-rapido { --cor: #2563eb; }
-body.tema-claro.produto.ordem.n-funilaria-e-pintura { --cor: #dc2626; }
-body.tema-claro.produto.delivery { --cor: #e11d48; }
+body.tema-claro.produto.ordem.n-oficina-mecanica { --cor: #92400e; }
+body.tema-claro.produto.ordem.n-oficina-de-moto { --cor: #9a3412; }
+body.tema-claro.produto.ordem.n-assistencia-tecnica { --cor: #166534; }
+body.tema-claro.produto.ordem.n-ar-condicionado { --cor: #0369a1; }
+body.tema-claro.produto.ordem.n-lava-rapido { --cor: #1d4ed8; }
+body.tema-claro.produto.ordem.n-funilaria-e-pintura { --cor: #b91c1c; }
+body.tema-claro.produto.delivery { --cor: #be123c; }
 body.tema-claro.produto.produto.produto.produto { --cor-fundo: color-mix(in srgb, var(--cor) 10%, #ffffff); }
 
 .tema-claro.produto .btn-primary,
@@ -412,7 +412,7 @@ body.tema-claro.produto.produto.produto.produto { --cor-fundo: color-mix(in srgb
 .tema-claro .tela, .tema-claro .camera {
   --bg2: #111118; --bg3: #18181f;
   --border: rgba(255, 255, 255, 0.07); --border-light: rgba(255, 255, 255, 0.13);
-  --text: #f0eefc; --muted: #9d9cac; --muted2: #7a7988;
+  --text: #f0eefc; --muted: #b8b7c6; --muted2: #a8a7b8;
   color: var(--text);
   box-shadow: 0 30px 60px -24px rgba(15, 23, 42, 0.35);
 }
@@ -565,3 +565,6 @@ body.tema-claro.produto.produto.produto.produto { --cor-fundo: color-mix(in srgb
 .depo-mais { margin-top: 1.8rem; }
 .depo-mais a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
 .depo-mais a:hover { text-decoration: underline; }
+
+/* contraste nas telas desenhadas (fundo escuro): texto de destaque claro */
+.tema-claro .tela .prato b, .tema-claro .tela .ao-vivo { color: #fcd34d; }
