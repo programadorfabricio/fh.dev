@@ -20,7 +20,7 @@ body.tema-claro {
   --accent-glow: #eef0ff;
   --text: #0f172a;
   --muted: #475569;
-  --muted2: #64748b;
+  --muted2: #55677d; /* contraste >= 4.5:1 nos fundos claros (PageSpeed) */
   --green: #059669;
   --titulo: "Plus Jakarta Sans", "DM Sans", sans-serif;
   background: var(--bg);
@@ -517,7 +517,7 @@ body.tema-claro.produto.produto.produto.produto { --cor-fundo: color-mix(in srgb
 }
 .rodape-marca strong { font-family: var(--titulo); font-size: 1.1rem; color: var(--text); }
 .rodape-marca p { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
-.rodape-col h4 { font-family: var(--titulo); font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 1rem; }
+.rodape-col h3, .rodape-col h4 { font-family: var(--titulo); font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 1rem; }
 .rodape-col a { display: block; color: var(--muted); text-decoration: none; font-size: 0.93rem; padding: 0.3rem 0; }
 .rodape-col a:hover { color: var(--accent); }
 .rodape-base {
