@@ -21,7 +21,7 @@ body.tema-claro {
   --text: #0f172a;
   --muted: #475569;
   --muted2: #55677d; /* contraste >= 4.5:1 nos fundos claros (PageSpeed) */
-  --green: #059669;
+  --green: #047857;
   --titulo: "Plus Jakarta Sans", "DM Sans", sans-serif;
   background: var(--bg);
   color: var(--text);
