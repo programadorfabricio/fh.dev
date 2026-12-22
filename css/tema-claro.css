@@ -70,6 +70,7 @@ body.tema-claro {
 
 /* HERO */
 .home .hero {
+  align-items: flex-start; /* hero-inner ancorado no topo: troca de fonte nao recentraliza (CLS) */
   min-height: auto;
   padding: 8.5rem 2.5rem 5rem;
   background: linear-gradient(180deg, #f4f5ff 0%, #ffffff 100%);
