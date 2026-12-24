@@ -160,3 +160,14 @@ window.addEventListener("scroll", () => {
   var provas = document.querySelectorAll(".hero-provas li");
   if (provas.length > 1) animarNumeros(provas[1]);
 })();
+
+// MEDICAO DE LEAD: clique em qualquer link de WhatsApp vira evento no Analytics
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+  if (!a || typeof gtag !== 'function') return;
+  gtag('event', 'clique_whatsapp', {
+    link_url: a.href,
+    link_text: (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 80),
+    page_path: location.pathname
+  });
+});
