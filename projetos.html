@@ -224,6 +224,26 @@
       padding: 1.6rem 1.6rem 1.9rem;
     }
   }
+
+  /* Sites com vídeo de abertura (demos) */
+  .demos-grid { margin-top: 3rem; }
+  @media (min-width: 900px) {
+    .demos-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .demo-card .project-thumb { position: relative; aspect-ratio: 16 / 9; }
+  .demo-card .project-thumb img { object-position: center; }
+  .demo-play {
+    position: absolute;
+    left: 0.9rem;
+    bottom: 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #fff;
+    background: rgba(10, 8, 24, 0.72);
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+  }
 </style>
 <meta property="og:image" content="https://fhdigitalmarketing.com/imagens/og-fh-digital.jpg">
 <meta property="og:image:width" content="1200">
@@ -302,6 +322,78 @@
     </div>
   </div>
 </section>
+
+<!-- SITES COM VÍDEO DE ABERTURA -->
+<section id="sites-com-video">
+  <p class="section-label">Sites com vídeo de abertura</p>
+  <h2 class="section-title">O cliente assiste,<br>não precisa mexer</h2>
+  <p class="section-sub">Modelos demonstrativos criados pela FH Digital: o site abre com um filme curto que toca sozinho, o botão de WhatsApp aparece durante o filme e, no fim, serviços e preços. Abra um deles e só assista.</p>
+  <div class="projects-grid demos-grid">
+    <div class="project-card demo-card">
+      <div class="project-thumb">
+        <img src="imagens/demos/demo-corretores.svg" alt="Casa moderna com ipê-amarelo e piscina, quadro final do filme de abertura do site demonstrativo para corretores" width="960" height="540" loading="lazy">
+        <span class="demo-play" aria-hidden="true">▶ Filme de abertura</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Site demonstrativo · Corretores de imóveis</span>
+        <h3>Vitta Imóveis — Casa Ipê</h3>
+        <p>O voo de drone entra pela porta de vidro, atravessa sala e cozinha e sai na piscina. Depois o site abre com imóveis, preços e botão de agendar visita.</p>
+        <div class="project-meta"><span class="project-chip">Filme de abertura</span><span class="project-chip">Imóveis e preços</span><span class="project-chip">WhatsApp</span></div>
+        <a href="https://vitta-imoveis-casa-ipe.vercel.app" class="project-link" target="_blank" rel="noopener">Ver o site →</a>
+      </div>
+    </div>
+
+    <div class="project-card demo-card">
+      <div class="project-thumb">
+        <img src="imagens/demos/demo-lava-rapido.svg" alt="Sedã preto limpo e espelhado sob luzes de LED, quadro final do filme de abertura do site demonstrativo para lava-rápido" width="960" height="540" loading="lazy">
+        <span class="demo-play" aria-hidden="true">▶ Filme de abertura</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Site demonstrativo · Lava-rápido</span>
+        <h3>Brilho Prime Estética Automotiva</h3>
+        <p>Espuma, enxágue e carro brilhando em 10 segundos, com o botão de agendar aparecendo durante o filme. No fim, serviços e preços.</p>
+        <div class="project-meta"><span class="project-chip">Filme de 10s</span><span class="project-chip">Serviços e preços</span><span class="project-chip">Agendamento</span></div>
+        <a href="https://brilho-prime-estetica-automotiva.vercel.app" class="project-link" target="_blank" rel="noopener">Ver o site →</a>
+      </div>
+    </div>
+
+    <div class="project-card demo-card">
+      <div class="project-thumb">
+        <img src="imagens/demos/demo-barbearia.svg" alt="Cadeira de barbeiro de couro marrom diante de espelho com lâmpadas quentes, quadro final do filme de abertura do site demonstrativo para barbearia" width="960" height="540" loading="lazy">
+        <span class="demo-play" aria-hidden="true">▶ Filme de abertura</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Site demonstrativo · Barbearia</span>
+        <h3>Navalha Prime Barbearia</h3>
+        <p>A câmera entra pela porta, passa pelas cadeiras e espelhos e para na cadeira principal. Botão de agendar durante o filme, serviços e preços no fim.</p>
+        <div class="project-meta"><span class="project-chip">Filme de 10s</span><span class="project-chip">Serviços e preços</span><span class="project-chip">Agendamento</span></div>
+        <a href="https://navalha-prime-barbearia.vercel.app" class="project-link" target="_blank" rel="noopener">Ver o site →</a>
+      </div>
+    </div>
+
+    <div class="project-card demo-card">
+      <div class="project-thumb">
+        <img src="imagens/demos/demo-academia.svg" alt="Área de musculação com gaiola de agachamento e anilhas, quadro final do filme de abertura do site demonstrativo para academia" width="960" height="540" loading="lazy">
+        <span class="demo-play" aria-hidden="true">▶ Filme de abertura</span>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Site demonstrativo · Academia</span>
+        <h3>Forja Academia</h3>
+        <p>Da fachada às esteiras, halteres e área de musculação em 10 segundos, com botão de matrícula durante o filme. Depois, planos e preços.</p>
+        <div class="project-meta"><span class="project-chip">Filme de 10s</span><span class="project-chip">Planos e preços</span><span class="project-chip">Matrícula</span></div>
+        <a href="https://forja-academia-tau.vercel.app" class="project-link" target="_blank" rel="noopener">Ver o site →</a>
+      </div>
+    </div>
+  </div>
+  <p class="project-note">
+    <strong>São sites demonstrativos</strong>, com marcas fictícias, para mostrar como fica. O site do seu negócio entra com o seu nome, suas fotos, seus serviços e seus preços.
+  </p>
+  <p style="margin-top:1.6rem">
+    <a href="https://wa.me/5519981577861?text=Ol%C3%A1%21%20Vi%20os%20sites%20com%20v%C3%ADdeo%20de%20abertura%20no%20portf%C3%B3lio%20da%20FH%20Digital%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." class="btn-primary" target="_blank" rel="noopener">Quero um site assim</a>
+  </p>
+</section>
+
+<hr class="divider">
 
 <!-- SISTEMAS PRONTOS -->
 <section id="sistemas-prontos">
