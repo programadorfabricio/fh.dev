@@ -4,7 +4,7 @@
   <!-- Página principal -->
   <url>
     <loc>https://fhdigitalmarketing.com/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -13,6 +13,12 @@
   <url>
     <loc>https://fhdigitalmarketing.com/sobre.html</loc>
     <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fhdigitalmarketing.com/projetos.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
