@@ -329,7 +329,7 @@
 .som::before{content:"";position:absolute;z-index:2;inset:0 0 70%;background:linear-gradient(var(--s2,transparent),transparent);pointer-events:none}
 @media(max-width:800px){.t,.t.m{flex:1 1 100%;height:min(560px,84svh);min-height:480px;border-radius:22px}.a,.b{left:18px;right:18px}.p{bottom:146px}.b{height:146px;flex-direction:column;align-items:stretch;justify-content:center;gap:12px}#fil{display:grid;grid-template-columns:1fr 1fr}.a h3{font-size:36px}}
 /* lanche */
-.bg{left:50%;bottom:7%;width:0;height:0}.bg img{position:absolute;transition:transform .9s cubic-bezier(.25,1.35,.4,1)}
+.bg{left:50%;bottom:7%;width:0;height:0}.bg img{position:absolute;will-change:transform}.bg .pd{opacity:0}
 /* lata */
 .lt{left:50%;top:57%;height:74%;aspect-ratio:1;transform:translate(-50%,-50%);transition:opacity .35s,transform .7s cubic-bezier(.2,1.6,.4,1);opacity:0}.lt.on{opacity:1}.ge{left:50%;top:57%;will-change:transform}
 .fr{inset:0;display:grid;place-content:center;font:800 clamp(90px,15vw,240px)/.8 var(--tit);letter-spacing:-.06em;color:#ffffff2e;padding-bottom:6%}
@@ -351,7 +351,7 @@
 const G=[['','Todos'],['servico','Serviços'],['comida','Comida e bebida'],['loja','Loja e imóvel']];
 const S=[
 ['sofa','servico','Bolharia','Higienização e lava rápido','Passe o dedo no sofá. No site, ele ainda monta o orçamento por peça.','https://bolharia.vercel.app','--c:#e9e2d8;--k:#0d2c45;--s:#e9e2d8;--bf:#0d2c45;--bk:#fff'],
-['lanche','comida','Tora Burger','Lanchonete e delivery','Toque no lanche para abrir. No site, dá para tirar e dobrar cada parte.','https://tora-burger.vercel.app','--c:#97150a;--s:#97150a;--bf:#ffc21a','m'],
+['lanche','comida','Tora Burger','Lanchonete e delivery','Toque no lanche e ele explode. No site, dá para montar o seu.','https://tora-burger.vercel.app','--c:#97150a;--s:#97150a;--bf:#ffc21a','m'],
 ['lata','comida','Adega Nevasca','Adega e bebidas','Toque na lata para espalhar o gelo e trocar o sabor.','https://adega-nevasca.vercel.app','--c:#0b3fc4;--s:#0b3fc4;--bf:#ffd21f','m'],
 ['casa','servico','Treze Vigas','Arquiteto e construtora','Arraste a linha: o desenho vira casa pronta.','https://treze-vigas.vercel.app','--c:#fff;--k:#222830;--s:#ffffffeb;--bf:#222830;--bk:#fff'],
 ['voo','loja','Casa Ipê','Imobiliária e corretor','Voe pela casa, do jardim à piscina, e agende a visita.','https://casa-ipe-jade.vercel.app','--c:#2a140a;--s:#1c0c05e0;--s2:#1c0c0599;--bf:#ffcb14'],
@@ -381,10 +381,13 @@ const LIGA={
   return(t,dt)=>{if(!ok||performance.now()-mao<3500){t0=0;return}if(volta>0){volta-=dt;if(volta<1.2)suja(.05);if(volta<=0){suja(1);t0=0;ux=null}return}
    if(!t0){ux=null}t0+=dt;const k=t0/5.5;if(k>=1){volta=3.4;return}const s=k*7,i=s|0,f=soft(s-i),esq=i%2?1-f:f;limpa(W*(.14+.76*esq),H*(.40+.40*(s/7)),Math.min(78,W*.13))}},
  lanche(p){const CX={base:[-1.0261,-0.2091,2.0553],molho:[-1.0726,-0.4788,2.1483],alface:[-1.2989,-0.4385,2.6071],tomate:[-1.0726,-0.3641,2.1483],cebola:[-1.0726,-0.3641,2.1483],carne:[-1.1129,-0.3641,2.2289],queijo:[-1.1036,-0.4912,2.2072],bacon:[-1.4291,-0.3641,2.8768],topo:[-1.0726,-0.3641,2.1483]},ALT={base:.30,molho:.045,alface:.14,tomate:.155,cebola:.10,carne:.31,queijo:.05,bacon:.10,topo:.8},L=['base','molho','alface','tomate','cebola','carne','queijo','bacon','topo'],g=p.querySelector('.bg');
-  g.innerHTML=L.map(n=>`<img src="${D}b-${n}.webp" alt="">`).join('');const I=[...g.children];let U=90,ab=0,prox=1.2;
-  const poe=()=>{const r=p.getBoundingClientRect();U=Math.min(r.width/3.7,r.height/4.7);let y=0;L.forEach((n,i)=>{const[c,b,w]=CX[n];Object.assign(I[i].style,{left:c*U+'px',width:w*U+'px',bottom:(y*.974+b+.21)*U+'px'});y+=ALT[n]});abre(ab)};
-  const abre=v=>{ab=v;const e=v?Math.min(.2,p.getBoundingClientRect().height*.18/U/8):0;I.forEach((m,i)=>{m.style.transitionDelay=(v?i:8-i)*22+'ms';m.style.transform=`translateY(${(v?.35-i*e:0)*U}px)`})};
-  p.onclick=()=>{abre(!ab);prox=5};addEventListener('resize',poe);poe();return(t,dt)=>{prox-=dt;if(prox<0){abre(!ab);prox=ab?2.4:2}}},
+  const V=[[1,-.36,-.17,.62],[3,.36,-.20,.66],[6,.33,.10,.6],[5,-.41,.10,.46],[2,.32,.25,.5],[7,-.31,.25,.66],[6,-.20,-.27,.42],[5,.18,-.29,.36]];
+  g.innerHTML=V.map(v=>`<img class="pd" src="${D}e${v[0]}.webp" alt="">`).join('')+L.map(n=>`<img src="${D}b-${n}.webp" alt="">`).join('');const T=[...g.children],P=T.slice(0,V.length),I=T.slice(V.length);let U=90,W=1,H=1,b=0,fase=0,tf=0,prox=1,sq=0,sv=0;const Y=[];
+  const poe=()=>{const r=p.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;U=Math.min(W/3.7,H/4.5);let y=0;L.forEach((n,i)=>{const[c,b,w]=CX[n];Y[i]=y;Object.assign(I[i].style,{left:c*U+'px',width:w*U+'px',bottom:(y*.974+b+.21)*U+'px'});y+=ALT[n]});V.forEach((v,i)=>Object.assign(P[i].style,{width:v[3]*U+'px',left:-v[3]*U/2+'px',bottom:U*1.2+'px'}));mexe()};
+  /* explosão: b vai de 0 (montado) a 1 (explodido) */
+  const mexe=()=>{g.style.transform=`translateY(${-b*H*.035}px) scale(${1-b*.12})`;I.forEach((m,i)=>{const u=i/4-1,l=i%2?1:-1;m.style.transform=`translate(${l*(.12+.36*(i*.618%1))*(1-Math.abs(u)*.4)*b*U}px,${(-(u+.75)*.5*b+Y[i]*sq)*U}px) rotate(${l*(5+14*(i*.37%1))*b}deg)`});P.forEach((m,i)=>{m.style.opacity=Math.min(1,b*5);m.style.transform=`translate(${V[i][1]*W*b*1.12}px,${V[i][2]*H*b}px) rotate(${i*50+b*160*(i%2?1:-1)}deg) scale(${.25+.75*b})`})};
+  const bum=()=>{if(fase!==1){fase=1;tf=0}};p.onclick=bum;addEventListener('resize',poe);poe();
+  return(t,dt)=>{sv+=(-sq*380-sv*13)*dt;sq+=sv*dt;tf+=dt;if(fase===1){b+=(1+tf*.05-b)*(1-Math.exp(-dt*13));if(tf>1.9){fase=2;tf=0}}else if(fase===2){const v=Math.min(1,tf/.36);b=1.09*(1-v*v*v);if(v===1){b=0;fase=0;prox=2.2;sv=3.4}}else if((prox-=dt)<0)bum();mexe()}},
  lata(p){const L=[...p.querySelectorAll('.lt')],COR=['#0b3fc4','#a8330f','#2f66a8'],card=p.closest('.t'),P=[[-.40,-.16,.21],[.40,-.20,.20],[-.43,.14,.18],[.43,.12,.23],[-.27,.31,.15],[.27,.33,.15],[-.26,-.02,.12],[.25,-.04,.12],[.40,.35,.12]].map(([x,y,s],i)=>({x,y,s,e:p.querySelectorAll('.ge')[i],px:x,py:y,vx:0,vy:0,r:i*50,w:(i%2?1:-1)*(6+i)}));let n=0,W=1,H=1,mx=9,my=9,prox=3.2;card.style.transition='background-color .7s';
   const mede=()=>{const r=p.getBoundingClientRect();W=r.width;H=r.height;P.forEach(c=>c.e.style.width=c.s*Math.min(W,H)+'px')};mede();addEventListener('resize',mede);
   const est=()=>{n=(n+1)%3;L.forEach((l,i)=>l.classList.toggle('on',i===n));card.style.setProperty('--c',COR[n]);card.style.setProperty('--s',COR[n]);for(const c of P){const d=Math.hypot(c.px,c.py)+.1;c.vx+=c.px/d*1.5;c.vy+=c.py/d*1.5;c.w*=-1.6}L[n].animate?.([{transform:'translate(-50%,-50%) scale(.86) rotate(-7deg)'},{transform:'translate(-50%,-50%) scale(1.05) rotate(3deg)'},{transform:'translate(-50%,-50%)'}],{duration:calmo?0:620,easing:'ease-out'})};
