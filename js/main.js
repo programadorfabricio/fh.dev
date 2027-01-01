@@ -156,7 +156,6 @@ window.addEventListener("scroll", () => {
       requestAnimationFrame(passo);
     });
   }
-  animarNumeros(document.querySelector(".prova-google"));
   var provas = document.querySelectorAll(".hero-provas li");
   if (provas.length > 1) animarNumeros(provas[1]);
 })();
