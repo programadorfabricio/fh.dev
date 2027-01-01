@@ -65,8 +65,60 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://fhdigitalmarketing.com/imagens/og-fh-digital.jpg">
+
+<!-- VIRASEU: abertura das letras FH + campo que monta o mini-site (só home) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Anton&family=Baloo+2:wght@700;800&display=swap">
+<link rel="stylesheet" href="/css/viraseu.css?v=1">
+<script src="/js/viraseu.js?v=1" defer></script>
+<style>/* crítico: abertura nasce visível sem flash; some se já viu/reduced-motion */
+#vs-intro{position:fixed;inset:0;z-index:1200;height:100dvh;background:#fbfbfc;display:grid;place-items:center}
+html:not(.vs-travado) #vs-intro{display:none}
+html.vs-travado,html.vs-travado body{overflow:hidden}
+html.vs-travado .aviso-cookies{display:none!important}
+@media(prefers-reduced-motion:reduce){#vs-intro{display:none!important}}
+</style>
+<script>/* primeira visita? trava a tela pra abertura; failsafe destrava em 8s */
+(function(){try{
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(localStorage.getItem("fh_abertura_vista")==="1")return;
+}catch(e){}
+document.documentElement.classList.add("vs-travado");
+setTimeout(function(){document.documentElement.classList.remove("vs-travado");
+  var i=document.getElementById("vs-intro");if(i)i.style.display="none";},8000);})();
+</script>
+<noscript><style>#vs-intro{display:none!important}</style></noscript>
 </head>
 <body class="tema-claro home">
+<!-- ABERTURA: letras FH (primeira visita; rever pelo link abaixo do campo) -->
+<div id="vs-intro" role="dialog" aria-label="Abertura FH">
+  <button id="vs-skip" type="button">Pular</button>
+  <div class="vs-stage" id="vs-stage">
+    <div class="vs-particles" id="vs-introParticles" aria-hidden="true"></div>
+    <svg class="vs-burger-svg" viewBox="0 0 320 230" aria-hidden="true">
+          <g class="bl bl-bun-top"><path d="M70 96a90 56 0 0 1 180 0Z" fill="#f2a541"/>
+            <ellipse cx="118" cy="66" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(-18 118 66)"/>
+            <ellipse cx="160" cy="52" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(8 160 52)"/>
+            <ellipse cx="204" cy="66" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(20 204 66)"/>
+            <ellipse cx="140" cy="78" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(-6 140 78)"/>
+            <ellipse cx="184" cy="78" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(12 184 78)"/></g>
+          <g class="bl bl-lettuce"><path d="M62 104q16-12 32 0t32 0 32 0 32 0 32 0 32 0l-4 14H66Z" fill="#58b368"/></g>
+          <g class="bl bl-cheese"><polygon points="74,118 246,118 226,142 206,124 186,144 166,124 146,142 126,122 94,140" fill="#ffb703"/></g>
+          <g class="bl bl-tomato"><rect x="78" y="130" width="164" height="15" rx="7.5" fill="#e63946"/></g>
+          <g class="bl bl-patty"><rect x="70" y="149" width="180" height="21" rx="10.5" fill="#7a3f21"/></g>
+          <g class="bl bl-bun-bottom"><path d="M72 174h176c0 19-15 30-34 30H106c-19 0-34-11-34-30Z" fill="#eda33c"/></g>
+        </svg>
+    <div class="vs-letters" aria-hidden="true">
+      <span class="vs-layer vs-base">FH</span>
+      <span class="vs-layer vs-fill">FH</span>
+      <span class="vs-layer vs-burger-ink">FH</span>
+      <span class="vs-layer vs-wet">FH</span>
+      <span class="vs-dot"></span>
+    </div>
+    <div class="vs-trace" aria-hidden="true"></div>
+    <p class="vs-caption" id="vs-caption">enche de açaí…</p>
+  </div>
+</div>
+
 
 <nav>
   <a href="/" class="nav-logo">
@@ -101,6 +153,128 @@
 </div>
 
 <main>
+<!-- VIRASEU: o site que vira o seu -->
+<section class="vs-section" id="vira-seu" aria-label="Monte a prévia do site do seu negócio">
+  <div class="vs-wrap">
+    <div class="vs-ghost" aria-hidden="true">FH</div>
+    <div class="vs-inner">
+      <p class="vs-title">Qual o nome do <span class="hl">seu negócio?</span></p>
+      <p class="vs-sub">Digita o nome, escolhe o ramo e olha o site se montar na sua frente — com a cara do seu negócio, não com a nossa.</p>
+      <form id="vs-form" novalidate>
+        <div class="vs-name-field" id="vs-nameField">
+          <label class="vs-sr" for="vs-bizName">Nome do seu negócio</label>
+          <input id="vs-bizName" type="text" maxlength="42" autocomplete="organization" placeholder="Ex.: Açaí do João" enterkeyhint="go">
+        </div>
+        <p class="vs-ramo-label">E o ramo? <span>Escolhe um:</span></p>
+        <div class="vs-ramos" role="group" aria-label="Ramo do negócio">
+          <button class="vs-ramo" type="button" data-ramo="acai" aria-pressed="true">
+            <span class="ic" style="--ic-bg:#ede9fe;--ic-fg:#6d28d9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5h17c-.6 4.6-4 7.5-8.5 7.5s-7.9-2.9-8.5-7.5Z"/><path d="M12 11.5c.2-3 1.7-5 4.2-6"/><circle cx="9" cy="8.6" r="2.1"/></svg></span>
+            <span><b>Açaiteria</b><small>enche de açaí</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="pet" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#e0f2fe;--ic-fg:#0284c7"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.6" rx="4.6" ry="3.9"/><ellipse cx="5.4" cy="10.6" rx="2" ry="2.7" transform="rotate(-18 5.4 10.6)"/><ellipse cx="9.3" cy="7.4" rx="2.1" ry="2.9" transform="rotate(-6 9.3 7.4)"/><ellipse cx="14.7" cy="7.4" rx="2.1" ry="2.9" transform="rotate(6 14.7 7.4)"/><ellipse cx="18.6" cy="10.6" rx="2" ry="2.7" transform="rotate(18 18.6 10.6)"/></svg></span>
+            <span><b>Pet shop</b><small>sacudida molhada</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="burger" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#ffedd5;--ic-fg:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5.4 0 0 1 16 0Z"/><path d="M3.5 13.6c2.4 1.6 4.6-1.4 7 .2s4.6-1.4 7 .2 2.4.8 3 .4"/><path d="M4.5 17.4h15a2.6 2.6 0 0 1-2.6 2.6H7.1a2.6 2.6 0 0 1-2.6-2.6Z"/></svg></span>
+            <span><b>Lanchonete</b><small>lanche explodindo</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="adega" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#e0f2fe;--ic-fg:#075985"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8h4V7l1.6 3.2V20a1.4 1.4 0 0 1-1.4 1.4H9.8A1.4 1.4 0 0 1 8.4 20v-9.8L10 7Z"/><path d="M8.4 14.5h7.2"/></svg></span>
+            <span><b>Adega</b><small>gelado de verdade</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="higienizacao" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#d1fae5;--ic-fg:#047857"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4.5"/><circle cx="16.5" cy="9" r="3.2"/><circle cx="18" cy="17" r="2.2"/></svg></span>
+            <span><b>Higienização de estofados</b><small>espuma limpando</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="arquiteto" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#dbeafe;--ic-fg:#1d4ed8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4M4 12l8 8M12 4l8 8"/></svg></span>
+            <span><b>Arquiteto</b><small>desenhado em planta</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="imobiliaria" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#fef3c7;--ic-fg:#b45309"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 3.5 20.5 11M6 9.5V20h12V9.5"/></svg></span>
+            <span><b>Imobiliária / Corretores</b><small>telhado desenhando</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="tenis" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#ffe4e6;--ic-fg:#e11d48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5c3-.3 5.2-1.4 7.4-3.4l2.4-2.2 2 2c1.4 1.4 3.4 2.2 5.7 2.6 1 .2 1.5.8 1.4 1.7v1.3H4.2c-.8 0-1.3-.7-1.2-2Z"/></svg></span>
+            <span><b>Loja de tênis</b><small>entra correndo</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="roupas" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#fce7f3;--ic-fg:#be185d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a2 2 0 1 1 2 2c0 1.2-2 1.4-2 2.8L3.5 17a1 1 0 0 0 .8 1.5h15.4a1 1 0 0 0 .8-1.5Z"/></svg></span>
+            <span><b>Loja de roupas</b><small>vitrine e cabide</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="advocacia" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#e2e8f0;--ic-fg:#334155"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V20M6 20h12M12 6H5m7 0h7M5 6l-2.2 5a3.4 3.4 0 0 0 4.4 0L5 6Zm14 0-2.2 5a3.4 3.4 0 0 0 4.4 0L19 6Z"/></svg></span>
+            <span><b>Advocacia</b><small>clássico e sóbrio</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="lava" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#dbeafe;--ic-fg:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l1.2-5A2 2 0 0 1 7.1 9.5h9.8a2 2 0 0 1 1.9 1.5L20 16M4 16h16M4 16v3m16-3v3"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></svg></span>
+            <span><b>Lava-rápido</b><small>espuma e brilho</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="barbearia" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#fee2e2;--ic-fg:#b91c1c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8L20 19M8.2 16.2L20 5"/></svg></span>
+            <span><b>Barbearia</b><small>navalha cortando</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="academia" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#e4e4e7;--ic-fg:#3f3f46"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8v8M17 8v8M3.5 10v4M20.5 10v4M7 12h10"/></svg></span>
+            <span><b>Academia</b><small>ferro e forja</small></span>
+          </button>
+          <button class="vs-ramo" type="button" data-ramo="espetaria" aria-pressed="false">
+            <span class="ic" style="--ic-bg:#ffedd5;--ic-fg:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5-3.5 5-3.5 8.5a3.8 3.8 0 0 0 7.6 0C16.1 8 13 6.5 12 3Z"/><path d="M12 21a6.5 6.5 0 0 1-6.5-6.5c0-2 1-3.6 2.2-5M12 21a6.5 6.5 0 0 0 6.5-6.5c0-2-1-3.6-2.2-5"/></svg></span>
+            <span><b>Espetaria</b><small>brasa e fumaça</small></span>
+          </button>
+        </div>
+        <button class="vs-build" type="submit">Montar meu site →</button>
+        <p class="vs-form-msg" id="vs-formMsg" role="alert"></p>
+      </form>
+      <button class="vs-replay" id="vs-replay" type="button">Rever a abertura das letras FH</button>
+
+      <section id="vs-result" aria-live="polite">
+        <p class="vs-kicker">Olha ele aí — <span id="vs-kickerName">seu negócio</span>, já com cara de site:</p>
+        <div class="vs-browser">
+          <div class="vs-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="vs-url">🔒 <b id="vs-fakeUrl">seunegocio.com.br</b></span>
+          </div>
+          <div class="vs-hero" id="vs-hero" data-theme="acai">
+            <div class="vs-particles" id="vs-heroParticles" aria-hidden="true"></div>
+            <svg class="vs-burger-svg" viewBox="0 0 320 230" aria-hidden="true">
+          <g class="bl bl-bun-top"><path d="M70 96a90 56 0 0 1 180 0Z" fill="#f2a541"/>
+            <ellipse cx="118" cy="66" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(-18 118 66)"/>
+            <ellipse cx="160" cy="52" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(8 160 52)"/>
+            <ellipse cx="204" cy="66" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(20 204 66)"/>
+            <ellipse cx="140" cy="78" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(-6 140 78)"/>
+            <ellipse cx="184" cy="78" rx="7" ry="3.6" fill="#ffe9c4" transform="rotate(12 184 78)"/></g>
+          <g class="bl bl-lettuce"><path d="M62 104q16-12 32 0t32 0 32 0 32 0 32 0 32 0l-4 14H66Z" fill="#58b368"/></g>
+          <g class="bl bl-cheese"><polygon points="74,118 246,118 226,142 206,124 186,144 166,124 146,142 126,122 94,140" fill="#ffb703"/></g>
+          <g class="bl bl-tomato"><rect x="78" y="130" width="164" height="15" rx="7.5" fill="#e63946"/></g>
+          <g class="bl bl-patty"><rect x="70" y="149" width="180" height="21" rx="10.5" fill="#7a3f21"/></g>
+          <g class="bl bl-bun-bottom"><path d="M72 174h176c0 19-15 30-34 30H106c-19 0-34-11-34-30Z" fill="#eda33c"/></g>
+        </svg>
+            <span id="vs-decoSlot"></span>
+            <span class="vs-hero-badge rise" style="--rd:0s" id="vs-heroBadge"></span>
+            <p class="vs-hero-name" id="vs-heroName">Açaí do João</p>
+            <p class="vs-hero-tag rise" style="--rd:.55s" id="vs-heroTag"></p>
+            <div class="vs-chips rise" style="--rd:.7s" id="vs-heroChips"></div>
+            <button class="vs-hero-cta rise" style="--rd:.85s" id="vs-heroCta" type="button"></button>
+          </div>
+        </div>
+        <a class="vs-want" id="vs-wantBtn" href="https://wa.me/5519981577861" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          Quero esse
+        </a>
+        <div class="vs-demo" id="vs-demo"></div>
+        <div class="vs-actions">
+          <button class="vs-ghost" id="vs-again" type="button">Ver montar de novo</button>
+          <button class="vs-ghost" id="vs-edit" type="button">Trocar nome ou ramo</button>
+        </div>
+        <p class="vs-note">Isso aqui é só o nome e o ramo. No site de verdade entram <b>cardápio ou serviços, fotos do seu negócio e o botão caindo direto no seu WhatsApp</b> — montado pela FH, do mesmo jeito que você viu nascer agora.</p>
+      </section>
+    </div>
+  </div>
+</section>
+<div id="vs-toast" role="status"></div>
+
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
