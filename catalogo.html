@@ -59,6 +59,21 @@
   .cat-fim h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(1.7rem, 5vw, 2.5rem); margin: 0 0 .8rem; }
   .cat-fim p { color: var(--muted); margin: 0 auto 1.8rem; max-width: 36rem; }
   .cat-btn-grande { font-size: 1.05rem; padding: .95rem 2rem; border-radius: 12px; }
+  .sv-card { background: linear-gradient(180deg, #f4f5ff 0%, #ffffff 100%); border: 2px solid var(--accent); border-radius: 20px; padding: 1.6rem; display: grid; grid-template-columns: 1fr; gap: 1.6rem; box-sizing: border-box; min-width: 0; }
+  @media (min-width: 900px) { .sv-card { grid-template-columns: 1.15fr .85fr; padding: 2.2rem; } }
+  .sv-card > div { min-width: 0; }
+  .sv-selo { display: inline-block; background: var(--accent); color: #fff; font-size: .78rem; font-weight: 700; border-radius: 999px; padding: .3rem .8rem; margin-bottom: 1rem; }
+  .sv-card h3 { font-family: var(--titulo); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.45rem, 4.5vw, 2rem); line-height: 1.15; margin: 0 0 .8rem; }
+  .sv-card p { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+  .sv-exemplos { display: flex; flex-direction: column; gap: .55rem; margin: 0 0 1rem; }
+  .sv-balao { align-self: flex-start; max-width: 100%; box-sizing: border-box; background: #dcf8c6; color: #14532d; border-radius: 12px 12px 12px 2px; padding: .6rem .9rem; font-size: .95rem; overflow-wrap: break-word; }
+  .sv-balao-resp { align-self: flex-end; background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 12px 12px 2px 12px; }
+  .sv-lista-titulo { font-family: var(--titulo); font-weight: 700; font-size: 1.05rem; margin: 0 0 .7rem; }
+  .sv-lista { list-style: none; margin: 0 0 1.4rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .sv-lista li { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: .4rem .85rem; font-size: .9rem; font-weight: 600; color: var(--text); }
+  .sv-preco { font-family: var(--titulo); font-weight: 800; font-size: clamp(1.5rem, 5vw, 1.9rem); color: var(--text) !important; margin: 0 0 .3rem !important; overflow-wrap: break-word; }
+  .sv-preco span { font-size: .95rem; font-weight: 600; color: var(--muted); }
+  .sv-obs { font-size: .92rem !important; }
 </style>
 </head>
 <body class="tema-claro">
@@ -103,6 +118,42 @@
       <a class="cat-btn cat-btn-grande" href="https://wa.me/5519981577861?text=Oi%21%20Vi%20o%20cat%C3%A1logo%20da%20FH%20Digital%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp · (19) 98157-7861</a>
     </div>
   </header>
+
+  <section class="cat-sec" id="site-vivo">
+    <div class="cat-wrap">
+      <h2>Site Vivo</h2>
+      <p class="cat-intro">O site que você atualiza mandando um <strong>áudio ou texto no WhatsApp</strong> — sem painel, sem senha, sem precisar chamar ninguém pra trocar um preço.</p>
+      <div class="sv-card">
+        <div>
+          <span class="sv-selo">Lançamento · vagas de piloto abertas</span>
+          <h3>Você manda um áudio.<br>O site muda sozinho.</h3>
+          <p>Acabou um produto, mudou o preço, fechou mais cedo hoje? Você fala no WhatsApp do jeito que falaria com um funcionário, e o seu site se atualiza.</p>
+          <div class="sv-exemplos">
+            <span class="sv-balao">“muda o preço da pizza pra 49,90”</span>
+            <span class="sv-balao">“acabou a calabresa”</span>
+            <span class="sv-balao sv-balao-resp">Confirmado: pizza a R$ 49,90 e calabresa como esgotada no site. ✓</span>
+          </div>
+          <p>Antes de mudar, o Site Vivo <strong>confirma com você no próprio WhatsApp</strong> — e avisa quando já atualizou. Nada muda no site sem você aprovar.</p>
+        </div>
+        <div>
+          <p class="sv-lista-titulo">O que dá pra pedir pelo WhatsApp</p>
+          <ul class="sv-lista">
+            <li>Preço</li>
+            <li>Promoção ou aviso</li>
+            <li>Horário de funcionamento</li>
+            <li>Aberto / fechado</li>
+            <li>Item novo</li>
+            <li>Foto nova</li>
+            <li>Estoque: esgotado, voltou ou últimas unidades</li>
+          </ul>
+          <p class="sv-preco">R$ 1.500 <span>o site</span> + R$ 150<span>/mês do Site Vivo</span></p>
+          <p class="sv-obs">O mensal é do Site Vivo: é ele que mantém seu site atualizando pelos seus áudios e textos no WhatsApp.</p>
+          <p class="sv-obs">Produto em lançamento: estamos abrindo <strong>vagas de piloto</strong> pros primeiros negócios, com acompanhamento de perto da FH. Sem promessa de resultado — a ideia é simples: seu site sempre atualizado, sem você mexer em painel nenhum.</p>
+          <a class="cat-btn cat-btn-grande" href="https://wa.me/5519981577861?text=Oi%21%20Quero%20saber%20do%20Site%20Vivo%2C%20o%20site%20que%20atualiza%20por%20%C3%A1udio%20no%20WhatsApp." target="_blank" rel="noopener">Quero saber do Site Vivo</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="cat-sec" id="sistemas">
     <div class="cat-wrap">
