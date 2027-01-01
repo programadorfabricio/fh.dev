@@ -339,6 +339,8 @@
 .ln::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%2315122e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 16l-6 6 6 6M27 16l6 6-6 6'/%3E%3C/svg%3E") 50%/44px}
 /* tênis */
 .tn{left:50%;top:58%;width:min(86%,560px);aspect-ratio:480/277;transform:translate(-50%,-50%)}.sb{left:50%;top:77%;width:46%;height:26px;border-radius:50%;background:#000;opacity:.4;filter:blur(16px);transform:translateX(-50%)}
+/* livro */
+#livro video{object-position:100% 50%}@media(max-width:800px){#livro video{inset:auto 0 0;height:auto;aspect-ratio:760/800;max-height:none}}
 /* perfume */
 .pf{left:50%;top:0;width:0;height:0}.pf img{position:absolute;left:0;top:0}.pf .fc{z-index:2;opacity:0;transition:opacity .3s}.pf .fc.on{opacity:1}.pf .nt{will-change:transform;opacity:0}#perfume{transition:background-color .7s}#perfume .p{background:radial-gradient(ellipse 50% 40% at 50% 58%,#ffffff26,#fff0)}#perfume canvas{z-index:5;-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}
 /* pet */
@@ -353,6 +355,7 @@
   <noscript>
     <ul class="sem-js">
       <li><a href="https://ate-a-boca.vercel.app" target="_blank" rel="noopener">Até a Boca</a> — açaiteria e casa de suco</li>
+      <li><a href="https://era-uma-festa.vercel.app" target="_blank" rel="noopener">Era uma festa</a> — buffet infantil em livro pop-up</li>
       <li><a href="https://alquitara.vercel.app" target="_blank" rel="noopener">Alquitara</a> — catálogo de perfumes pelo link</li>
       <li><a href="https://bolharia.vercel.app" target="_blank" rel="noopener">Bolharia</a> — higienização de estofados a domicílio (demonstração)</li>
       <li><a href="https://tora-burger.vercel.app" target="_blank" rel="noopener">Tora Burger</a> — lanchonete e delivery</li>
@@ -373,6 +376,7 @@ const S=[
 ['acai','comida','Até a Boca','Açaiteria e casa de suco','Toque no copo para beber. No site, dá para montar o açaí e pedir.','https://ate-a-boca.vercel.app','--c:#ffcf24;--k:#2c0726;--s:#ffcf24;--bf:#4a0f40;--bk:#fff','g'],
 ['sofa','servico','Bolharia','Higienização de estofados a domicílio','Estilo demonstração interativa: passe o dedo no sofá e veja a sujeira sair. No site, ele ainda monta o orçamento por peça.','https://bolharia.vercel.app','--c:#e9e2d8;--k:#0d2c45;--s:#e9e2d8;--bf:#0d2c45;--bk:#fff'],
 ['lanche','comida','Tora Burger','Lanchonete e delivery','Toque no lanche e ele explode. No site, dá para montar o seu.','https://tora-burger.vercel.app','--c:#97150a;--s:#97150a;--bf:#ffc21a','m'],
+['livro','servico','Era uma festa','Buffet infantil · estilo livro pop-up','Toque para virar a página. No site, dá para montar a festa e o convite já sai com o nome da criança.','https://era-uma-festa.vercel.app','--c:#ffc93d;--k:#1d2766;--s:#ffc93d;--bf:#d1341f;--bk:#fff','g'],
 ['perfume','loja','Alquitara','Catálogo de perfumes pelo link','Toque no frasco: ele borrifa na sua direção e mostra do que é feito.','https://alquitara.vercel.app','--c:#3c0a1d;--s:#3c0a1d;--bf:#ff9fae;--bk:#1d0d06','g'],
 ['lei','servico','Helena Quartim','Advocacia · estilo clássico e institucional','Feito para apresentar o escritório com seriedade, dentro das regras da OAB.','https://quartim-advocacia.vercel.app','--c:#0f1113;--k:#eceae6;--s:#0f1113;--bf:#cfa566;--bk:#14110b','g'],
 ['lata','comida','Adega Nevasca','Adega · estilo gelado, delivery e festa','Toque na lata para espalhar o gelo e trocar o sabor. Feita pra pedir rápido e gelar a festa.','https://adega-nevasca.vercel.app','--c:#0b3fc4;--s:#0b3fc4;--bf:#ffd21f','m'],
@@ -391,6 +395,7 @@ const CENA={
  casa:'<img class="cv" src="/imagens/vivos/casa-capa.webp" alt="" style="object-position:40% 80%"><div class="tr"><img class="cv" src="/imagens/vivos/casa-traco.webp" alt="" style="object-position:40% 80%"></div><div class="ln"></div>',
  voo:'<video class="cv" muted loop playsinline preload="none" poster="/imagens/vivos/voo.webp"></video>',
  tenis:'<div class="sb"></div><canvas class="tn" width="420" height="242"></canvas>',
+ livro:'<video class="cv" muted loop playsinline preload="none"></video>',
  perfume:'<div class="pf"></div><canvas class="cv"></canvas>',
  pet:'<img class="cv" src="https://chacoalha-pet-shop.vercel.app/assets/poster.jpg" alt="" style="object-position:62% 50%"><img class="cv depois" src="https://chacoalha-pet-shop.vercel.app/assets/hero.jpg" alt="" style="object-position:62% 50%">'};
 $('#mos').innerHTML=S.map(([id,g,n,p,t,u,st,m])=>`<article class="t som ${m||''}" data-g="${g}" id="${id}" style="${st}"><div class="p">${CENA[id]}</div><div class="a"><h3>${n}</h3><span>${p}</span></div><div class="b"><p>${t}</p><a class="bt" href="${u}" target="_blank" rel="noopener" aria-label="Abrir o site ${n}">Abrir o site</a></div></article>`).join('');
@@ -437,6 +442,7 @@ const LIGA={
   I[0].decode().then(poe);Promise.all(I.map(m=>m.decode())).then(()=>ok=true);
   p.onpointerdown=q=>{x0=q.clientX;vg=0;p.setPointerCapture(q.pointerId)};p.onpointermove=q=>{if(x0===null)return;const d=(q.clientX-x0)/2.2;g-=d;vg=vg*.6-d*24;x0=q.clientX;poe()};p.onpointerup=p.onpointercancel=()=>x0=null;return(t,dt)=>{if(x0!==null||!ok)return;vg+=((vg<0?-30:30)-vg)*Math.min(1,dt*2);g+=lim(vg,-400,400)*dt;poe()}},
  /* borrifada: a névoa nasce no bico e cresce na direção de quem olha; os ingredientes saem de dentro dela */
+ livro(p){const v=p.querySelector('video'),n='livro-'+(innerWidth<801?'cel':'pc');v.poster=D+n+'.webp';v.src=D+n+'.mp4';v.muted=true;p.style.cursor='pointer';p.onclick=()=>{const t=v.currentTime,x=[1.95,4.95,7.95].find(q=>q>t+.1);v.currentTime=x??1.95;v.play().catch(()=>{})};return Object.assign(()=>{},{liga:()=>v.play().catch(()=>{}),para:()=>v.pause()})},
  perfume(p){const PF=[['rosa','#3c0a1d','#ffb9c4',.298,['rosa','petala','laranja','pimenta','baunilha','ambar','rosa','petala']],['ambar','#4a1d05','#ffc98a',.307,['laranja','canela','anis','flor','ambar','baunilha','laranja','flor']],['hortela','#04323a','#a5eff0',.262,['folha','limao','flor','sal','folha','limao','folha','sal']]],
    L=[[-.62,-.26,.30],[.60,-.30,.27],[-.86,.10,.24],[.84,.04,.27],[-.50,.30,.22],[.52,.32,.24],[-1.22,-.20,.21],[1.20,-.24,.22]],cx=p.querySelector('canvas'),x=cx.getContext('2d'),b=p.querySelector('.pf'),card=p.closest('.t');
   b.innerHTML=PF.map((f,i)=>`<img class="fc${i?'':' on'}" src="${D}p-${f[0]}.webp" alt="">`).join('')+L.map(()=>'<img class="nt" alt="">').join('');
