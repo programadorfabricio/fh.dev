@@ -268,73 +268,6 @@
       heroName.style.fontSize = (fs - 3) + "px";
     }
   }
-
-  /* ---------- versão realista (açaí, lanche, pet): módulo lazy por ramo ----------
-     Nada realista baixa antes de montar a prévia num desses ramos: o módulo
-     (fotos embutidas / vídeo do demo) só é pedido dentro do applyTheme com
-     replay, ou seja, ao montar, trocar de ramo já montado ou rever. Clicar
-     no cartão antes de montar não baixa nada. Falha = fica o desenho atual. */
-  var REAL = {
-    acai: "/js/viraseu-acai.js?v=1",
-    burger: "/js/viraseu-burger.js?v=1",
-    pet: "/js/viraseu-pet.js?v=1"
-  };
-  var realCache = {}, realActive = null, realSlot = null;
-  function realStop() {
-    var entry = realActive && realCache[realActive];
-    if (entry && entry.scene) { try { entry.scene.stop(); } catch (e) {} entry.scene = null; }
-    hero.classList.remove("vs-real-on");
-    if (realSlot) { realSlot.remove(); realSlot = null; }
-    realActive = null;
-  }
-  function realMount() {
-    if (!REAL[ramo]) { realStop(); return; }
-    var entry = realCache[ramo] || (realCache[ramo] = {});
-    if (realActive === ramo && realSlot && entry.scene) {
-      entry.scene.setName(input.value.trim());
-      entry.scene.replay();
-      return;
-    }
-    realStop();
-    realActive = ramo;
-    var alvo = ramo;
-    var slot = document.createElement("div");
-    slot.className = "vs-real";
-    slot.setAttribute("aria-hidden", "true");
-    hero.insertBefore(slot, decoSlot);
-    realSlot = slot;
-    var ctx = {
-      hero: hero, heroName: heroName, reduced: reduced,
-      fail: function () { if (realActive === alvo) realStop(); }
-    };
-    function start() {
-      if (realActive !== alvo) return; /* ramo trocou enquanto baixava */
-      try {
-        entry.scene = window.__vsReal[alvo](slot, ctx);
-        entry.scene.setName(input.value.trim());
-      } catch (e) { realStop(); }
-    }
-    if (window.__vsReal && window.__vsReal[alvo]) { start(); return; }
-    if (!entry.loading) {
-      entry.loading = new Promise(function (resolve, reject) {
-        var sc = document.createElement("script");
-        sc.src = REAL[alvo];
-        sc.async = true;
-        sc.onload = resolve;
-        sc.onerror = reject;
-        document.head.appendChild(sc);
-      });
-    }
-    entry.loading.then(start).catch(function () {
-      entry.loading = null;
-      if (realActive === alvo) realStop();
-    });
-  }
-  function realSyncName(name) {
-    var entry = realActive && realCache[realActive];
-    if (entry && entry.scene) entry.scene.setName(name);
-  }
-
   function applyTheme(replay) {
     var name = input.value.trim();
     var t = THEMES[ramo];
@@ -374,12 +307,14 @@
       demoBox.classList.remove("vs-show");
     }
     fitName();
-    if (replay) realMount(); else realSyncName(name);
+    /* açaí, lanche e pet shop usam a cena real (js/cenas-reais.js) */
+    var real = window.vsCenas && window.vsCenas.monta(ramo, name, hero, replay);
     if (replay) {
       hero.classList.remove("vs-play");
       void hero.offsetWidth;
       hero.classList.add("vs-play");
       var spread = Math.min(hero.clientWidth, 720) * 0.5;
+      if (real) return;
       setTimeout(function () { spawn(heroParticles, t.particles[0], t.particles[1], spread); }, 180);
       if (t.extra) {
         setTimeout(function () { spawn(heroParticles, t.extra[0], t.extra[1], spread * 0.75); }, 260);

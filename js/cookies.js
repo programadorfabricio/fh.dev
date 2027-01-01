@@ -28,8 +28,8 @@
     aviso.setAttribute("role", "dialog");
     aviso.setAttribute("aria-label", "Preferências de cookies");
     aviso.innerHTML =
-      '<p>Usamos cookies para entender como o site é usado e melhorar sua experiência. ' +
-      'Saiba mais na <a href="/privacidade.html">Política de Privacidade</a>.' +
+      '<p>Cookies só para medir as visitas. ' +
+      '<a href="/privacidade.html">Saiba mais</a>' +
       (escolha ? ' <br><small>Sua escolha atual: <strong>' + (escolha === "aceito" ? "aceitos" : "recusados") + '</strong>.</small>' : "") +
       '</p>' +
       '<div class="aviso-cookies-botoes">' +
