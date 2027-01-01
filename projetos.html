@@ -317,6 +317,7 @@
 #vivos{--noite:#15122e;--tit:"Plus Jakarta Sans","Segoe UI",sans-serif}
 #vivos h3{font-family:var(--tit);font-weight:800;line-height:1.04;letter-spacing:-.035em;margin:0;color:inherit}#vivos .t p{margin:0;color:inherit;font-size:16px}#vivos img,#vivos video,#vivos canvas{display:block;max-width:none}#vivos .bg img{height:auto}
 #vivos #casa{box-shadow:0 0 0 1px #15122e22}@media(min-width:801px){.service-hero .hero-inner{padding-inline:2.5rem}}
+#vivos .sem-js{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:10px;font-size:17px}#vivos .sem-js a{font-weight:700}
 #vivos .bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;white-space:nowrap}
 #fil{display:flex;flex-wrap:wrap;gap:8px;margin:1.8rem 0 14px}#fil button{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:#f1f2f6;color:#1f2433;font:700 16px "DM Sans",sans-serif;cursor:pointer}#fil [aria-pressed=true]{background:#4f46e5;color:#fff}
 @media(max-width:800px){#fil{display:grid;grid-template-columns:1fr 1fr}#fil button{padding:0 8px}}
@@ -342,22 +343,35 @@
 </style>
   <p class="section-label">Sites que se mexem</p>
   <h2 class="section-title">Seu cliente vê,<br>mexe e pede</h2>
-  <p class="section-sub">Passe o dedo ou o mouse em cada um. São demonstrações nossas, com marcas e preços de exemplo.</p>
+  <p class="section-sub">Passe o dedo ou o mouse em cada um. São demonstrações nossas, com marcas e preços de exemplo — e repare: alguns ramos aparecem mais de uma vez nesta página, de propósito. Mesmo segmento, estilos diferentes. A FH trabalha com o gosto do cliente: o que você quiser, a gente faz do seu jeito.</p>
   <div id="fil" role="group" aria-label="Filtrar por ramo"></div>
   <div id="mos"></div>
+  <noscript>
+    <ul class="sem-js">
+      <li><a href="https://ate-a-boca.vercel.app" target="_blank" rel="noopener">Até a Boca</a> — açaiteria e casa de suco</li>
+      <li><a href="https://bolharia.vercel.app" target="_blank" rel="noopener">Bolharia</a> — higienização de estofados a domicílio (demonstração)</li>
+      <li><a href="https://tora-burger.vercel.app" target="_blank" rel="noopener">Tora Burger</a> — lanchonete e delivery</li>
+      <li><a href="https://quartim-advocacia.vercel.app" target="_blank" rel="noopener">Helena Quartim</a> — advocacia, estilo clássico e institucional</li>
+      <li><a href="https://adega-nevasca.vercel.app" target="_blank" rel="noopener">Adega Nevasca</a> — adega, estilo gelado, delivery e festa</li>
+      <li><a href="https://treze-vigas.vercel.app" target="_blank" rel="noopener">Treze Vigas</a> — arquiteto e construtora</li>
+      <li><a href="https://casa-ipe-jade.vercel.app" target="_blank" rel="noopener">Casa Ipê</a> — imobiliária e corretor, estilo capítulos clicáveis</li>
+      <li><a href="https://loja-brasa.vercel.app" target="_blank" rel="noopener">Loja Brasa</a> — loja de tênis, estilo produto girando</li>
+    </ul>
+  </noscript>
+  <p class="section-sub" style="margin-top:1.6rem">Não achou o seu estilo? A gente faz do seu jeito — esses são só pontos de partida pra você imaginar como ficaria o seu.</p>
 </section>
 <script>{
 /* sites: id, ramo do filtro, nome, para quem, texto, link, estilo do cartão */
 const G=[['','Todos'],['servico','Serviços'],['comida','Comida e bebida'],['loja','Loja e imóvel']];
 const S=[
 ['acai','comida','Até a Boca','Açaiteria e casa de suco','Toque no copo para beber. No site, dá para montar o açaí e pedir.','https://ate-a-boca.vercel.app','--c:#ffcf24;--k:#2c0726;--s:#ffcf24;--bf:#4a0f40;--bk:#fff','g'],
-['sofa','servico','Bolharia','Higienização e lava rápido','Passe o dedo no sofá. No site, ele ainda monta o orçamento por peça.','https://bolharia.vercel.app','--c:#e9e2d8;--k:#0d2c45;--s:#e9e2d8;--bf:#0d2c45;--bk:#fff'],
+['sofa','servico','Bolharia','Higienização de estofados a domicílio','Estilo demonstração interativa: passe o dedo no sofá e veja a sujeira sair. No site, ele ainda monta o orçamento por peça.','https://bolharia.vercel.app','--c:#e9e2d8;--k:#0d2c45;--s:#e9e2d8;--bf:#0d2c45;--bk:#fff'],
 ['lanche','comida','Tora Burger','Lanchonete e delivery','Toque no lanche e ele explode. No site, dá para montar o seu.','https://tora-burger.vercel.app','--c:#97150a;--s:#97150a;--bf:#ffc21a','m'],
-['lei','servico','Helena Quartim','Advocacia','Feito para apresentar o escritório com seriedade, dentro das regras da OAB.','https://quartim-advocacia.vercel.app','--c:#0f1113;--k:#eceae6;--s:#0f1113;--bf:#cfa566;--bk:#14110b','g'],
-['lata','comida','Adega Nevasca','Adega e bebidas','Toque na lata para espalhar o gelo e trocar o sabor.','https://adega-nevasca.vercel.app','--c:#0b3fc4;--s:#0b3fc4;--bf:#ffd21f','m'],
+['lei','servico','Helena Quartim','Advocacia · estilo clássico e institucional','Feito para apresentar o escritório com seriedade, dentro das regras da OAB.','https://quartim-advocacia.vercel.app','--c:#0f1113;--k:#eceae6;--s:#0f1113;--bf:#cfa566;--bk:#14110b','g'],
+['lata','comida','Adega Nevasca','Adega · estilo gelado, delivery e festa','Toque na lata para espalhar o gelo e trocar o sabor. Feita pra pedir rápido e gelar a festa.','https://adega-nevasca.vercel.app','--c:#0b3fc4;--s:#0b3fc4;--bf:#ffd21f','m'],
 ['casa','servico','Treze Vigas','Arquiteto e construtora','Arraste a linha: o desenho vira casa pronta.','https://treze-vigas.vercel.app','--c:#fff;--k:#222830;--s:#ffffffeb;--bf:#222830;--bk:#fff'],
-['voo','loja','Casa Ipê','Imobiliária e corretor','Voe pela casa, do jardim à piscina, e agende a visita.','https://casa-ipe-jade.vercel.app','--c:#2a140a;--s:#1c0c05e0;--s2:#1c0c0599;--bf:#ffcb14'],
-['tenis','loja','Loja Brasa','Loja de tênis ou de produto','Arraste para girar o tênis.','https://loja-brasa.vercel.app','--c:#35383c;--s:#2a2c2f','m']];
+['voo','loja','Casa Ipê','Imobiliária e corretor · estilo capítulos clicáveis','Você entra direto no ambiente que quer ver — jardim, sala, piscina — e agenda a visita.','https://casa-ipe-jade.vercel.app','--c:#2a140a;--s:#1c0c05e0;--s2:#1c0c0599;--bf:#ffcb14'],
+['tenis','loja','Loja Brasa','Loja de tênis ou de produto · estilo produto girando','Arraste para girar o tênis e ver de todos os ângulos, como na mão.','https://loja-brasa.vercel.app','--c:#35383c;--s:#2a2c2f','m']];
 const R=document.querySelector('#vivos'),D='/imagens/vivos/',$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lim=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),soft=x=>x*x*(3-2*x);
 const CENA={
@@ -426,16 +440,16 @@ $$('.t').forEach(t=>{pre.observe(t);ver.observe(t)});
 <section id="sites-por-segmento">
   <p class="section-label">Sites por segmento</p>
   <h2 class="section-title">Feito para<br>o seu negócio</h2>
-  <p class="section-sub">Corretores, lava-rápido, barbearia, academia, espetaria, loja de roupas e adega: sites completos, com serviços, preços e botão direto pro WhatsApp. Abra um deles e veja como fica.</p>
+  <p class="section-sub">Aqui o estilo é outro: site completo por segmento — corretores, lava-rápido, barbearia, academia, espetaria, loja de roupas e adega — com serviços, preços e botão direto pro WhatsApp. Alguns ramos você já viu ali em cima, em outro estilo: é assim mesmo, cada negócio tem o seu gosto. Abra um deles e veja como fica.</p>
   <div class="projects-grid demos-grid">
     <div class="project-card demo-card">
       <div class="project-thumb">
         <img src="imagens/demos/demo-corretores.svg" alt="Casa moderna com ipê-amarelo e piscina em site para corretores de imóveis" width="960" height="540" loading="lazy">
       </div>
       <div class="project-body">
-        <span class="project-tag">Corretores de imóveis</span>
+        <span class="project-tag">Corretores de imóveis · estilo voo contínuo</span>
         <h3>Vitta Imóveis — Casa Ipê</h3>
-        <p>Site para corretores de imóveis com imóveis em destaque, preços na tela e agendamento de visita pelo WhatsApp.</p>
+        <p>Site para corretores de imóveis em que o cliente sobrevoa a casa sem parar, com imóveis em destaque, preços na tela e agendamento de visita pelo WhatsApp. Prefere capítulos clicáveis? Veja a Casa Ipê ali em cima.</p>
         <div class="project-meta"><span class="project-chip">Agendamento</span><span class="project-chip">Imóveis e preços</span><span class="project-chip">WhatsApp</span></div>
         <a href="https://vitta-imoveis-casa-ipe.vercel.app" class="project-link" target="_blank" rel="noopener">Ver o site →</a>
       </div>
@@ -446,9 +460,9 @@ $$('.t').forEach(t=>{pre.observe(t);ver.observe(t)});
         <img src="imagens/demos/demo-lava-rapido.svg" alt="Sedã preto limpo e espelhado sob luzes de LED em site para lava-rápido" width="960" height="540" loading="lazy">
       </div>
       <div class="project-body">
-        <span class="project-tag">Lava-rápido</span>
+        <span class="project-tag">Lava-rápido · estética automotiva</span>
         <h3>Brilho Prime Estética Automotiva</h3>
-        <p>Site para lava-rápido com serviços e preços na tela e agendamento direto pelo WhatsApp.</p>
+        <p>Site para lava-rápido de carro, com serviços e preços na tela e agendamento direto pelo WhatsApp. Higienização de estofados é outro ramo — esse está na Bolharia, ali em cima.</p>
         <div class="project-meta"><span class="project-chip">Serviços e preços</span><span class="project-chip">Agendamento</span></div>
         <a href="https://brilho-prime-estetica-automotiva.vercel.app" class="project-link" target="_blank" rel="noopener">Ver o site →</a>
       </div>
@@ -498,9 +512,9 @@ $$('.t').forEach(t=>{pre.observe(t);ver.observe(t)});
         <img src="imagens/demos/demo-loja-roupas.svg" alt="Araras coloridas e manequim com look completo em site para loja de roupas" width="960" height="540" loading="lazy">
       </div>
       <div class="project-body">
-        <span class="project-tag">Loja de roupas</span>
+        <span class="project-tag">Loja de roupas · estilo vitrine</span>
         <h3>Ateliê Urbano Moda</h3>
-        <p>Site para loja de roupas com coleções e preços na tela e compra direto pelo WhatsApp.</p>
+        <p>Site para loja de roupas em estilo vitrine, com coleções e preços na tela e compra direto pelo WhatsApp. Produto girando na tela? Veja a Loja Brasa ali em cima.</p>
         <div class="project-meta"><span class="project-chip">Coleções e preços</span><span class="project-chip">Compra no WhatsApp</span></div>
         <a href="https://atelie-urbano-moda.vercel.app" class="project-link" target="_blank" rel="noopener">Ver o site →</a>
       </div>
@@ -511,16 +525,16 @@ $$('.t').forEach(t=>{pre.observe(t);ver.observe(t)});
         <img src="imagens/demos/demo-adega.svg" alt="Balcão de madeira com garrafas selecionadas e prateleiras iluminadas em site para adega" width="960" height="540" loading="lazy">
       </div>
       <div class="project-body">
-        <span class="project-tag">Adega</span>
+        <span class="project-tag">Adega · estilo clássico</span>
         <h3>Adega Três Barris</h3>
-        <p>Um site para adega com catálogo e preços na tela e pedido direto pelo WhatsApp, sem o cliente precisar ligar.</p>
+        <p>Um site para adega em estilo clássico — madeira, seleção e catálogo com preços na tela, pedido direto pelo WhatsApp. Quer o clima gelado de delivery e festa? Veja a Adega Nevasca ali em cima.</p>
         <div class="project-meta"><span class="project-chip">Catálogo e preços</span><span class="project-chip">Pedido no WhatsApp</span></div>
         <a href="https://adega-tres-barris.vercel.app" class="project-link" target="_blank" rel="noopener">Ver o site →</a>
       </div>
     </div>
   </div>
   <p class="project-note">
-    O site do seu negócio entra com o seu nome, suas fotos, seus serviços e seus preços.
+    O site do seu negócio entra com o seu nome, suas fotos, seus serviços e seus preços — no estilo que combinar com você. Não achou o seu aqui? A gente faz do seu jeito.
   </p>
   <p style="margin-top:1.6rem">
     <a href="https://wa.me/5519981577861?text=Ol%C3%A1%21%20Vi%20os%20sites%20no%20portf%C3%B3lio%20da%20FH%20Digital%20e%20quero%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio." class="btn-primary" target="_blank" rel="noopener">Quero um site assim</a>
