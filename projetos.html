@@ -353,6 +353,7 @@ const S=[
 ['acai','comida','Até a Boca','Açaiteria e casa de suco','Toque no copo para beber. No site, dá para montar o açaí e pedir.','https://ate-a-boca.vercel.app','--c:#ffcf24;--k:#2c0726;--s:#ffcf24;--bf:#4a0f40;--bk:#fff','g'],
 ['sofa','servico','Bolharia','Higienização e lava rápido','Passe o dedo no sofá. No site, ele ainda monta o orçamento por peça.','https://bolharia.vercel.app','--c:#e9e2d8;--k:#0d2c45;--s:#e9e2d8;--bf:#0d2c45;--bk:#fff'],
 ['lanche','comida','Tora Burger','Lanchonete e delivery','Toque no lanche e ele explode. No site, dá para montar o seu.','https://tora-burger.vercel.app','--c:#97150a;--s:#97150a;--bf:#ffc21a','m'],
+['lei','servico','Helena Quartim','Advocacia','Feito para apresentar o escritório com seriedade, dentro das regras da OAB.','https://quartim-advocacia.vercel.app','--c:#0f1113;--k:#eceae6;--s:#0f1113;--bf:#cfa566;--bk:#14110b','g'],
 ['lata','comida','Adega Nevasca','Adega e bebidas','Toque na lata para espalhar o gelo e trocar o sabor.','https://adega-nevasca.vercel.app','--c:#0b3fc4;--s:#0b3fc4;--bf:#ffd21f','m'],
 ['casa','servico','Treze Vigas','Arquiteto e construtora','Arraste a linha: o desenho vira casa pronta.','https://treze-vigas.vercel.app','--c:#fff;--k:#222830;--s:#ffffffeb;--bf:#222830;--bk:#fff'],
 ['voo','loja','Casa Ipê','Imobiliária e corretor','Voe pela casa, do jardim à piscina, e agende a visita.','https://casa-ipe-jade.vercel.app','--c:#2a140a;--s:#1c0c05e0;--s2:#1c0c0599;--bf:#ffcb14'],
@@ -360,6 +361,7 @@ const S=[
 const R=document.querySelector('#vivos'),D='/imagens/vivos/',$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lim=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),soft=x=>x*x*(3-2*x);
 const CENA={
+ lei:'<video class="cv" style="object-position:74% 50%" muted loop playsinline preload="none" poster="/imagens/vivos/balanca.webp"></video>',
  acai:'<canvas class="cv"></canvas>',
  sofa:'<img class="cv" src="/imagens/vivos/sofa-limpo.webp" alt="" style="object-position:56% 50%"><canvas class="cv"></canvas>',
  lanche:'<div class="bg"></div>',
@@ -404,6 +406,7 @@ const LIGA={
   return(t,dt)=>{prox-=dt;if(prox<0){est();prox=4.2}for(const c of P){const dx=c.px-mx,dy=c.py-my,d=Math.hypot(dx,dy);let fx=(c.x+Math.sin(t*.6+c.r)*.018-c.px)*13,fy=(c.y+Math.cos(t*.7+c.r)*.022-c.py)*13;if(d<.2){fx+=dx/(d+.02)*2.2;fy+=dy/(d+.02)*2.2}c.vx=(c.vx+fx*dt)*Math.exp(-dt*2.6);c.vy=(c.vy+fy*dt)*Math.exp(-dt*2.6);c.px+=c.vx*dt;c.py+=c.vy*dt;c.w+=(Math.sign(c.w)*8-c.w)*dt;c.r+=c.w*dt;c.e.style.transform=`translate(-50%,-50%) translate(${(c.px*W).toFixed(1)}px,${(c.py*H).toFixed(1)}px) rotate(${c.r.toFixed(1)}deg)`}}},
  casa(p){const a=p.querySelector('.tr'),b=a.firstElementChild,l=p.querySelector('.ln');let v=.15,al=.15,mao=-9e9,W=1;const mede=()=>W=p.getBoundingClientRect().width,poe=()=>{const x=(v*W).toFixed(1);a.style.transform=`translateX(${x}px)`;b.style.transform=`translateX(${-x}px)`;l.style.transform=`translateX(${x}px)`};mede();addEventListener('resize',()=>{mede();poe()});poe();
   pega(p,(q,x,y,w)=>{al=lim(x/w,.02,.98);mao=performance.now();if(calmo){v=al;poe()}});return(t,dt)=>{if(performance.now()-mao>3500)al=.5-.34*Math.cos(t*.75);v+=(al-v)*(1-Math.exp(-dt*(performance.now()-mao>3500?3:14)));poe()}},
+ lei(p){const v=p.querySelector('video');v.src=D+'balanca.mp4';v.muted=true;p.style.cursor='default';return Object.assign(()=>{},{liga:()=>v.play().catch(()=>{}),para:()=>v.pause()})},
  voo(p){const v=p.querySelector('video');v.src=D+'voo.mp4';v.muted=true;p.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();return Object.assign(()=>{},{liga:()=>v.play().catch(()=>{}),para:()=>v.pause()})},
  tenis(p){const c=p.querySelector('.tn'),x=c.getContext('2d'),N=180,W=420,H=c.height,I=[0,1,2,3,4,5].map(i=>{const m=new Image;m.src=D+`tenis${i}.webp`;return m});let g=0,vg=30,x0=null,ok=false,ult=-1;
   const poe=()=>{const k=Math.floor(((g%N)+N)%N);if(k===ult||!(ok||k<30))return;ult=k;x.clearRect(0,0,W,H);x.drawImage(I[k/30|0],k%6*W,(k%30/6|0)*H,W,H,0,0,W,H)};
