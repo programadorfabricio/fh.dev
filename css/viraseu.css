@@ -400,3 +400,9 @@ html.vs-travado .aviso-cookies{display:none!important}
   .vs-ramo b{font-size:.9rem}
   .vs-ramo small{font-size:.75rem}
 }
+
+@media(max-width:600px){
+  .vs-ramos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vs-ramo{flex-direction:column;align-items:flex-start;min-width:0;padding:13px}
+  .vs-section [aria-hidden].vs-ghost{display:none}
+}
