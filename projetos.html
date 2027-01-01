@@ -339,6 +339,8 @@
 .ln::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%2315122e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 16l-6 6 6 6M27 16l6 6-6 6'/%3E%3C/svg%3E") 50%/44px}
 /* tênis */
 .tn{left:50%;top:58%;width:min(86%,560px);aspect-ratio:480/277;transform:translate(-50%,-50%)}.sb{left:50%;top:77%;width:46%;height:26px;border-radius:50%;background:#000;opacity:.4;filter:blur(16px);transform:translateX(-50%)}
+/* pet */
+#pet .depois{opacity:0;transition:opacity .45s}#pet.limpo .depois{opacity:1}@media(prefers-reduced-motion:reduce){#pet .depois{transition:none}}
 }
 </style>
   <p class="section-label">Sites que se mexem</p>
@@ -356,6 +358,7 @@
       <li><a href="https://treze-vigas.vercel.app" target="_blank" rel="noopener">Treze Vigas</a> — arquiteto e construtora</li>
       <li><a href="https://casa-ipe-jade.vercel.app" target="_blank" rel="noopener">Casa Ipê</a> — imobiliária e corretor, estilo capítulos clicáveis</li>
       <li><a href="https://loja-brasa.vercel.app" target="_blank" rel="noopener">Loja Brasa</a> — loja de tênis, estilo produto girando</li>
+      <li><a href="https://chacoalha-pet-shop.vercel.app" target="_blank" rel="noopener">Chacoalha</a> — pet shop, estilo sacudida</li>
     </ul>
   </noscript>
   <p class="section-sub" style="margin-top:1.6rem">Não achou o seu estilo? A gente faz do seu jeito — esses são só pontos de partida pra você imaginar como ficaria o seu.</p>
@@ -371,7 +374,8 @@ const S=[
 ['lata','comida','Adega Nevasca','Adega · estilo gelado, delivery e festa','Toque na lata para espalhar o gelo e trocar o sabor. Feita pra pedir rápido e gelar a festa.','https://adega-nevasca.vercel.app','--c:#0b3fc4;--s:#0b3fc4;--bf:#ffd21f','m'],
 ['casa','servico','Treze Vigas','Arquiteto e construtora','Arraste a linha: o desenho vira casa pronta.','https://treze-vigas.vercel.app','--c:#fff;--k:#222830;--s:#ffffffeb;--bf:#222830;--bk:#fff'],
 ['voo','loja','Casa Ipê','Imobiliária e corretor · estilo capítulos clicáveis','Você entra direto no ambiente que quer ver — jardim, sala, piscina — e agenda a visita.','https://casa-ipe-jade.vercel.app','--c:#2a140a;--s:#1c0c05e0;--s2:#1c0c0599;--bf:#ffcb14'],
-['tenis','loja','Loja Brasa','Loja de tênis ou de produto · estilo produto girando','Arraste para girar o tênis e ver de todos os ângulos, como na mão.','https://loja-brasa.vercel.app','--c:#35383c;--s:#2a2c2f','m']];
+['tenis','loja','Loja Brasa','Loja de tênis ou de produto · estilo produto girando','Arraste para girar o tênis e ver de todos os ângulos, como na mão.','https://loja-brasa.vercel.app','--c:#35383c;--s:#2a2c2f','m'],
+['pet','servico','Chacoalha','Pet shop · estilo sacudida','Um site para pet shop com agendamento em 3 toques, preço pelo peso na tela e foto do banho pro dono. Toque no cachorro: chacoalhou, tá limpo.','https://chacoalha-pet-shop.vercel.app','--c:#0d84ad;--s:#0d84ad;--s2:#075a78b3;--bf:#ffd21f;--bk:#173042']];
 const R=document.querySelector('#vivos'),D='/imagens/vivos/',$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lim=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),soft=x=>x*x*(3-2*x);
 const CENA={
@@ -382,7 +386,8 @@ const CENA={
  lata:'<div class="fr">GELO</div>'+['pilsen','ipa','zero'].map((n,i)=>`<img class="lt${i?'':' on'}" src="${D}${n}.webp" alt="">`).join('')+Array.from({length:9},(_,i)=>`<img class="ge" src="${D}gelo${i%3}.webp" alt="">`).join(''),
  casa:'<img class="cv" src="/imagens/vivos/casa-capa.webp" alt="" style="object-position:40% 80%"><div class="tr"><img class="cv" src="/imagens/vivos/casa-traco.webp" alt="" style="object-position:40% 80%"></div><div class="ln"></div>',
  voo:'<video class="cv" muted loop playsinline preload="none" poster="/imagens/vivos/voo.webp"></video>',
- tenis:'<div class="sb"></div><canvas class="tn" width="420" height="242"></canvas>'};
+ tenis:'<div class="sb"></div><canvas class="tn" width="420" height="242"></canvas>',
+ pet:'<img class="cv" src="https://chacoalha-pet-shop.vercel.app/assets/poster.jpg" alt="" style="object-position:62% 50%"><img class="cv depois" src="https://chacoalha-pet-shop.vercel.app/assets/hero.jpg" alt="" style="object-position:62% 50%">'};
 $('#mos').innerHTML=S.map(([id,g,n,p,t,u,st,m])=>`<article class="t som ${m||''}" data-g="${g}" id="${id}" style="${st}"><div class="p">${CENA[id]}</div><div class="a"><h3>${n}</h3><span>${p}</span></div><div class="b"><p>${t}</p><a class="bt" href="${u}" target="_blank" rel="noopener" aria-label="Abrir o site ${n}">Abrir o site</a></div></article>`).join('');
 $('#fil').innerHTML=G.map(([k,n],i)=>`<button data-k="${k}" aria-pressed="${!i}">${n}</button>`).join('');
 $('#fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.t').forEach(t=>t.hidden=!!b.dataset.k&&t.dataset.g!==b.dataset.k);dispatchEvent(new Event('resize'))};
@@ -425,7 +430,8 @@ const LIGA={
  tenis(p){const c=p.querySelector('.tn'),x=c.getContext('2d'),N=180,W=420,H=c.height,I=[0,1,2,3,4,5].map(i=>{const m=new Image;m.src=D+`tenis${i}.webp`;return m});let g=0,vg=30,x0=null,ok=false,ult=-1;
   const poe=()=>{const k=Math.floor(((g%N)+N)%N);if(k===ult||!(ok||k<30))return;ult=k;x.clearRect(0,0,W,H);x.drawImage(I[k/30|0],k%6*W,(k%30/6|0)*H,W,H,0,0,W,H)};
   I[0].decode().then(poe);Promise.all(I.map(m=>m.decode())).then(()=>ok=true);
-  p.onpointerdown=q=>{x0=q.clientX;vg=0;p.setPointerCapture(q.pointerId)};p.onpointermove=q=>{if(x0===null)return;const d=(q.clientX-x0)/2.2;g-=d;vg=vg*.6-d*24;x0=q.clientX;poe()};p.onpointerup=p.onpointercancel=()=>x0=null;return(t,dt)=>{if(x0!==null||!ok)return;vg+=((vg<0?-30:30)-vg)*Math.min(1,dt*2);g+=lim(vg,-400,400)*dt;poe()}}};
+  p.onpointerdown=q=>{x0=q.clientX;vg=0;p.setPointerCapture(q.pointerId)};p.onpointermove=q=>{if(x0===null)return;const d=(q.clientX-x0)/2.2;g-=d;vg=vg*.6-d*24;x0=q.clientX;poe()};p.onpointerup=p.onpointercancel=()=>x0=null;return(t,dt)=>{if(x0!==null||!ok)return;vg+=((vg<0?-30:30)-vg)*Math.min(1,dt*2);g+=lim(vg,-400,400)*dt;poe()}},
+ pet(p){const c=p.closest('.t');let t0=0,manual=false;p.onclick=()=>{manual=true;c.classList.toggle('limpo')};return(t,dt)=>{if(manual)return;t0+=dt;if(t0>3.2){t0=0;c.classList.toggle('limpo')}}}};
 const F={},vis=new Set;let rq=0,ant=0;const roda=t=>{const dt=lim((t-ant)/1000,0,.05);ant=t;for(const i of vis)F[i]?.(t/1000,dt);rq=vis.size&&!document.hidden?requestAnimationFrame(roda):0};
 const acorda=()=>{if(!rq&&vis.size){ant=performance.now();rq=requestAnimationFrame(roda)}};document.addEventListener('visibilitychange',acorda);
 /* prepara um pouco antes de aparecer e anima só quando está à vista */
